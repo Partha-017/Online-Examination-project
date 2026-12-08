@@ -1,231 +1,130 @@
-import java.util.*;
+# Online Examination System (Java)
 
-class User {
-    String username;
-    String password;
-    String name;
+## 📌 Project Overview
 
-    public User(String username, String password, String name) {
-        this.username = username;
-        this.password = password;
-        this.name = name;
-    }
+The **Online Examination System** is a console-based application developed using Java. It allows students to register, log in, manage their profiles, update passwords, and participate in online examinations.
 
-    public boolean authenticate(String password) {
-        return this.password.equals(password);
-    }
+The system provides multiple-choice questions (MCQs), a 5-minute examination timer, automatic answer evaluation, and instant score calculation.
 
-    public void updateProfile(String name) {
-        this.name = name;
-        System.out.println("Success: Profile updated successfully!");
-    }
+## ✨ Features
 
-    public void updatePassword(String newPassword) {
-        this.password = newPassword;
-        System.out.println("Success: Password updated successfully!");
-    }
-}
+- **User Registration:** Create a new student account.
+- **User Login:** Authenticate users with a username and password.
+- **Profile Management:** Update student names.
+- **Password Management:** Change account passwords.
+- **Online Examination:** Attempt multiple-choice questions.
+- **Time Limit:** Complete the examination within 5 minutes.
+- **Automatic Evaluation:** Automatically check submitted answers.
+- **Instant Results:** Display the final score after the examination.
+- **Dynamic Greetings:** Display greetings according to the current time.
+- **Logout:** Securely return to the main menu.
 
-class Question {
-    String question;
-    String[] options;
-    char correctAnswer;
+## 🛠️ Technologies Used
 
-    public Question(String question, String[] options, char correctAnswer) {
-        this.question = question;
-        this.options = options;
-        this.correctAnswer = correctAnswer;
-    }
+- **Programming Language:** Java
+- **Concepts:** Object-Oriented Programming (OOP)
+- **Data Structures:** ArrayList, HashMap
+- **Java Packages:** java.util.*
+- **Input Handling:** Scanner
+- **Time Management:** System.currentTimeMillis() and Calendar
 
-    public void display() {
-        System.out.println(question);
-        for (int i = 0; i < options.length; i++) {
-            System.out.println((char)('A' + i) + ". " + options[i]);
-        }
-    }
-}
+## 📂 Project Structure
 
-public class OnlineExamination {
-    static Scanner sc = new Scanner(System.in);
-    static Map<String, User> users = new HashMap<>();
-    static User currentUser;
-    static List<Question> questions = new ArrayList<>();
+```text
+Online-Examination-project/
+│
+├── index.java
+└── README.md
+```
 
-    public static void main(String[] args) {
-        // Demo users
-        users.put("student1", new User("student1", "1234", "John Doe"));
-        users.put("student2", new User("student2", "5678", "Jane Smith"));
+## 🚀 Getting Started
 
-        // Sample Questions
-        questions.add(new Question("Which language is used for Android development?",
-                new String[]{"Java", "Python", "C++", "HTML"}, 'A'));
-        questions.add(new Question("Which company developed Java?",
-                new String[]{"Microsoft", "Sun Microsystems", "Apple", "Google"}, 'B'));
-        questions.add(new Question("Which keyword is used to inherit a class in Java?",
-                new String[]{"implement", "extends", "inherits", "super"}, 'B'));
-        questions.add(new Question("What is the size of an int in Java?",
-                new String[]{"2 bytes", "4 bytes", "8 bytes", "Depends on OS"}, 'B'));
-        questions.add(new Question("Which of the following is not a Java feature?",
-                new String[]{"Object-oriented", "Use of pointers", "Portable", "Dynamic"}, 'B'));
-        questions.add(new Question("What does the `static` keyword mean in Java?",
-                new String[]{"The method can be called without creating an instance of the class", "The method is final", "The method is abstract", "The method is volatile"}, 'A'));
-        questions.add(new Question("What is the default value of a boolean variable?",
-                new String[]{"true", "false", "0", "null"}, 'B'));
-        questions.add(new Question("Which collection class allows duplicate elements?",
-                new String[]{"Set", "List", "Map", "All of the above"}, 'B'));
-        questions.add(new Question("What is the root class of all classes in Java?",
-                new String[]{"java.lang.Class", "java.lang.System", "java.lang.Object", "java.lang.Root"}, 'C'));
-        questions.add(new Question("Which of these is used to handle exceptions?",
-                new String[]{"try-catch", "throws", "finally", "All of the above"}, 'D'));
+### Prerequisites
 
-        System.out.println("===== ONLINE EXAMINATION SYSTEM =====");
+- Java Development Kit (JDK 8 or above)
+- Any Java IDE (VS Code, IntelliJ IDEA, Eclipse) or terminal.
 
-        while (true) {
-            System.out.println("\n1. Login");
-            System.out.println("2. Register");
-            System.out.println("3. Exit");
-            System.out.print("Choose an option: ");
-            String choice = sc.nextLine();
+### Installation
 
-            switch (choice) {
-                case "1":
-                    if (login()) {
-                        System.out.println(getGreeting() + "! Login Successful. Welcome, " + currentUser.name + ".");
-                        mainMenu();
-                    } else {
-                        System.out.println("Error: Invalid username or password. Please try again.");
-                    }
-                    break;
-                case "2":
-                    register();
-                    break;
-                case "3":
-                    System.out.println("Thank you for using the system. Goodbye!");
-                    return;
-                default:
-                    System.out.println("Warning: Invalid option. Please try again.");
-            }
-        }
-    }
+**Step 1: Clone the repository**
 
-    private static boolean login() {
-        System.out.print("Enter Username: ");
-        String username = sc.nextLine();
+```bash
+git clone https://github.com/Partha-017/Online-Examination-project.git
+```
 
-        User user = users.get(username);
-        if (user == null) {
-            return false;
-        }
+**Step 2: Navigate to the project directory**
 
-        System.out.print("Enter Password: ");
-        String password = sc.nextLine();
+```bash
+cd Online-Examination-project
+```
 
-        if (user.authenticate(password)) {
-            currentUser = user;
-            return true;
-        }
-        return false;
-    }
+**Step 3: Compile and run**
 
-    private static void register() {
-        System.out.println("\n--- New User Registration ---");
-        System.out.print("Enter a new username: ");
-        String username = sc.nextLine();
+The public Java class is named `OnlineExamination`. Rename `index.java` to `OnlineExamination.java` before compiling.
 
-        if (users.containsKey(username)) {
-            System.out.println("Error: Username already exists. Please choose a different one.");
-            return;
-        }
+```bash
+javac OnlineExamination.java
+java OnlineExamination
+```
 
-        System.out.print("Enter your full name: ");
-        String name = sc.nextLine();
+## 🔑 Demo Login Credentials
 
-        System.out.print("Enter a password: ");
-        String password = sc.nextLine();
+The application includes two predefined student accounts.
 
-        users.put(username, new User(username, password, name));
-        System.out.println("Success: Registration successful! You can now log in.");
-    }
+| Username | Password |
+|---|---|
+| student1 | 1234 |
+| student2 | 5678 |
 
-    private static void mainMenu() {
-        while (true) {
-            System.out.println("\n--- Main Menu ---");
-            System.out.println("1. Update Profile");
-            System.out.println("2. Update Password");
-            System.out.println("3. Start Exam");
-            System.out.println("4. Logout");
-            System.out.print("Enter choice: ");
-            String choice = sc.nextLine();
+You can also register a new account through the registration menu.
 
-            switch (choice) {
-                case "1":
-                    System.out.print("Enter new name: ");
-                    String newName = sc.nextLine();
-                    currentUser.updateProfile(newName);
-                    break;
-                case "2":
-                    System.out.print("Enter new password: ");
-                    String newPassword = sc.nextLine();
-                    currentUser.updatePassword(newPassword);
-                    break;
-                case "3":
-                    startExam();
-                    break;
-                case "4":
-                    System.out.println("\nSuccess: Logged out successfully!");
-                    System.out.println("Thank you for using the Online Examination System.");
-                    return;
-                default:
-                    System.out.println("Warning: Invalid choice.");
-            }
-        }
-    }
+## 📖 How to Use
 
-    private static void startExam() {
-        Map<Integer, Character> answers = new HashMap<>();
-        int score = 0;
-        long startTime = System.currentTimeMillis();
-        int timeLimitSeconds = 300; // 5 minute timer
+1. Run the Java application.
+2. Select **Login** or **Register**.
+3. Enter your username and password.
+4. Access the main menu.
+5. Update your profile or password if required.
+6. Select **Start Exam** to begin the examination.
+7. Answer the multiple-choice questions.
+8. View your final examination score.
+9. Select **Logout** to exit your account.
 
-        System.out.println("\n--- Exam Started ---");
-        for (int i = 0; i < questions.size(); i++) {
-            long elapsedTime = (System.currentTimeMillis() - startTime) / 1000;
-            if (elapsedTime >= timeLimitSeconds) {
-                System.out.println("\nTime is up! Auto-submitting...");
-                break;
-            }
+## 🧠 Main Modules
 
-            System.out.println("\nQuestion " + (i + 1) + ":");
-            questions.get(i).display();
-            System.out.print("Your answer (A/B/C/D): ");
-            String ans = sc.nextLine().toUpperCase();
-            if (!ans.isEmpty()) {
-                answers.put(i, ans.charAt(0));
-            }
-        }
+| Class / Method | Description |
+|---|---|
+| `User` | Stores user information and handles authentication. |
+| `Question` | Stores and displays examination questions. |
+| `login()` | Handles student login. |
+| `register()` | Registers new students. |
+| `mainMenu()` | Displays student options. |
+| `startExam()` | Conducts the examination and calculates scores. |
+| `getGreeting()` | Generates time-based greetings. |
 
-        // Check answers
-        for (int i = 0; i < questions.size(); i++) {
-            if (answers.containsKey(i) && answers.get(i) == questions.get(i).correctAnswer) {
-                score++;
-            }
-        }
+## ⚠️ Limitations
 
-        System.out.println("\nExam Finished!");
-        System.out.println("Your Score: " + score + "/" + questions.size());
-    }
+- User accounts are stored in memory and are not permanently saved.
+- Passwords are stored as plain text in memory.
+- The application currently contains 10 predefined Java MCQs.
+- The examination timer is checked between questions rather than continuously interrupting input.
 
-    private static String getGreeting() {
-        Calendar cal = Calendar.getInstance();
-        int hour = cal.get(Calendar.HOUR_OF_DAY); // Use Calendar for broader compatibility
-        if (hour >= 5 && hour < 12) {
-            return "Good Morning";
-        } else if (hour >= 12 && hour < 17) {
-            return "Good Afternoon";
-        } else if (hour >= 17 && hour < 21) {
-            return "Good Evening";
-        } else {
-            return "Good Night";
-        }
-    }
-}
+## 🔮 Future Improvements
+
+- Database integration for permanent data storage.
+- Administrator dashboard.
+- Add, edit, and delete examination questions.
+- Support for multiple subjects.
+- Secure password encryption.
+- Examination history and result reports.
+- Graphical User Interface (GUI).
+
+## 👨‍💻 Author
+
+**Partha-017**
+
+GitHub: https://github.com/Partha-017
+
+## 📄 License
+
+This project is available for educational and learning purposes.
